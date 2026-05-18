@@ -79,7 +79,7 @@
     "test": "vscode-test",
     "publish": "pnpm publish-vsce && pnpm publish-ovsx",
     "publish-vsce": "vsce package && vsce publish",
-    "publish-ovsx": "source .env && npx ovsx publish -p $vsx_token"
+    "publish-ovsx": "bash -c 'source .env && npx ovsx publish -p $vsx_token'"
   },
   "devDependencies": {
     "@types/vscode": "^1.85.0",
