@@ -67,11 +67,16 @@ Outline: docs/guide.md
   📄 Installation  [line 14]
 ```
 
+## Install (from market)
+
+1. Download from [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=KristinZhang.outline-exporter ) or
+2. Download from [openvsx](https://open-vsx.org/extension/KristinZhang/outline-exporter )
+
 ## Install (from source)
 
 ```bash
-npm install
-npm run compile
+pnpm install
+pnpm run compile
 ```
 
 Then press `F5` in VS Code to launch the Extension Development Host, or package with `vsce package`.
