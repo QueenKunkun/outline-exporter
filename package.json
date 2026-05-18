@@ -1,23 +1,71 @@
 {
   "name": "outline-exporter",
   "displayName": "outline-exporter",
+  "license": "MIT",
+  "publisher": "KristinZhang",
   "description": "Export the document outline (same as VS Code's Outline panel) to a new document",
+  "repository": {
+    "url": "https://github.com/QueenKunkun/outline-exporter"
+  },
+  "bugs": {
+    "url": "https://github.com/QueenKunkun/outline-exporter/issues",
+    "email": "742711819@qq.com"
+  },
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.120.0"
+    "vscode": "^1.85.0"
   },
   "categories": [
     "Other"
   ],
   "activationEvents": [],
+  "icon": "images/icon.png",
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "outline-exporter.helloWorld",
-        "title": "Hello World"
+        "command": "outlineExporter.exportOutline",
+        "title": "Export Document Outline",
+        "category": "Outline"
+      },
+      {
+        "command": "outlineExporter.exportOutlineMarkdown",
+        "title": "Export Document Outline as Markdown",
+        "category": "Outline"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Outline Exporter",
+      "properties": {
+        "outlineExporter.showLineNumber": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include the line number of each symbol in the exported outline."
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "outlineExporter.exportOutline",
+          "group": "navigation"
+        },
+        {
+          "command": "outlineExporter.exportOutlineMarkdown",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "outlineExporter.exportOutline",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "outlineExporter.exportOutlineMarkdown",
+          "when": "editorIsOpen"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "pnpm run package",
@@ -28,10 +76,13 @@
     "watch-tests": "tsc -p . -w --outDir out",
     "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
     "lint": "eslint src",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "publish": "pnpm publish-vsce && pnpm publish-ovsx",
+    "publish-vsce": "vsce package && vsce publish",
+    "publish-ovsx": "source .env && npx ovsx publish -p $vsx_token"
   },
   "devDependencies": {
-    "@types/vscode": "^1.120.0",
+    "@types/vscode": "^1.85.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
     "@typescript-eslint/eslint-plugin": "^8.42.0",
@@ -43,5 +94,8 @@
     "webpack-cli": "^6.0.1",
     "@vscode/test-cli": "^0.0.11",
     "@vscode/test-electron": "^2.5.2"
-  }
+  },
+  "keywords": [
+    "outline export"
+  ]
 }

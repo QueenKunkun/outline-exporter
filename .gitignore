@@ -3,3 +3,15 @@ dist
 node_modules
 .vscode-test/
 *.vsix
+.DS_Store
+demo.md
+images/*.mp4
+TODO.md
+.git_/
+tmp/
+tmp*.png
+.env
+.gitignore
+images/icon.png
+
+images/logo.html

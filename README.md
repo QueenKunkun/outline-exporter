@@ -1,71 +1,77 @@
-# outline-exporter README
+# Outline Exporter
 
-This is the README for your extension "outline-exporter". After writing up a brief description, we recommend including the following sections.
+Export the VS Code Outline panel to a new document — plain text or Markdown.
 
-## Features
+## How it works
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+Uses `vscode.executeDocumentSymbolProvider` — the exact same API that powers the built-in Outline panel. Supports any language that has a symbol provider (TypeScript, Python, Go, Rust, JSON, etc.).
 
-For example if there is an image subfolder under your extension project workspace:
+## Commands
 
-\!\[feature X\]\(images/feature-x.png\)
+Open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`) and run:
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+| Command | Output |
+|---|---|
+| `Outline: Export Document Outline` | Plain text with emoji icons |
+| `Outline: Export Document Outline as Markdown` | Markdown with bold names |
 
-## Requirements
+Both commands are also available in the editor right-click context menu.
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+The outline opens in a new tab **beside** the current editor.
 
-## Extension Settings
+## Settings
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+| Setting | Default | Description |
+|---|---|---|
+| `outlineExporter.showLineNumber` | `true` | Include the line number of each symbol in the exported outline |
 
-For example:
+## Output example (plain text, TypeScript file)
 
-This extension contributes the following settings:
+```
+Outline: src/server.ts
+======================
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+🟠 Server  [class, line 4]
+  🔨 constructor  [constructor, line 8]
+  🔹 start  [method, line 15]
+  🔹 stop  [method, line 30]
+🟣 createApp  [function, line 45]
+🔡 PORT  [constant, line 1]
+```
 
-## Known Issues
+## Output example (Markdown, TypeScript file)
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+```markdown
+# Outline: src/server.ts
 
-## Release Notes
+- 🟠 **Server** `class` *(line 4)*
+  - 🔨 **constructor** `constructor` *(line 8)*
+  - 🔹 **start** `method` *(line 15)*
+  - 🔹 **stop** `method` *(line 30)*
+- 🟣 **createApp** `function` *(line 45)*
+- 🔡 **PORT** `constant` *(line 1)*
+```
 
-Users appreciate release notes as you update your extension.
+## Output example (Markdown source file)
 
-### 1.0.0
+When the active document is a `.md` file, symbol labels are hidden — every heading is a `string` kind, so the label adds no useful information.
 
-Initial release of ...
+```
+Outline: docs/guide.md
+======================
 
-### 1.0.1
+📄 Introduction  [line 1]
+  📄 Background  [line 3]
+  📄 Goals  [line 7]
+📄 Getting Started  [line 12]
+  📄 Installation  [line 14]
+```
 
-Fixed issue #.
+## Install (from source)
 
-### 1.1.0
+```bash
+npm install
+npm run compile
+```
 
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+Then press `F5` in VS Code to launch the Extension Development Host, or package with `vsce package`.
