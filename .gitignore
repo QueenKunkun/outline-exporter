@@ -12,6 +12,4 @@ tmp/
 tmp*.png
 .env
 .gitignore
-images/icon.png
-
 images/logo.html
